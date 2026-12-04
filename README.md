@@ -131,12 +131,30 @@ Abra o arquivo `.env` e preencha o Project ID do Blockfrost para Cardano Preprod
 ```env
 PORT=3000
 BLOCKFROST_PROJECT_ID=SEU_PROJECT_ID_PREPROD
+LIBRARY_WALLET_MNEMONIC=
 NODE_ENV=development
 ```
 
-Use o Project ID correspondente à rede **Preprod**. Não compartilhe o conteúdo do `.env` e não o envie ao Git.
+Use o Project ID correspondente à rede **Preprod**. A variável `LIBRARY_WALLET_MNEMONIC` será preenchida no procedimento de inicialização da carteira, descrito abaixo. Não compartilhe o conteúdo do `.env` e não o envie ao Git.
 
-### 5. Iniciar a aplicação
+### 5. Inicializar ou recuperar a carteira da biblioteca
+
+Depois de configurar o `BLOCKFROST_PROJECT_ID`, execute:
+
+```bash
+npm run setup:library-wallet
+```
+
+O comando verifica a variável `LIBRARY_WALLET_MNEMONIC`:
+
+- **Instalação nova:** se a variável estiver vazia, o script gera uma nova frase mnemônica de 24 palavras e exibe a frase no terminal. Copie-a para um local seguro e, em seguida, cole-a no campo `LIBRARY_WALLET_MNEMONIC` do arquivo `.env`. Execute o comando novamente para conferir que a carteira recuperada apresenta o mesmo endereço.
+- **Recuperação de uma instalação existente:** se a variável já contiver as 24 palavras da carteira original, o script recupera essa carteira e exibe seu endereço. Não deixe a variável vazia ao restaurar uma instalação que já possui NFTs: isso geraria uma carteira diferente, que não controla os ativos existentes.
+
+**A frase mnemônica é a chave de acesso à carteira.** Não a compartilhe, não a coloque no README ou no `.env.example`, não a envie ao GitHub e não a cole em conversas ou capturas de tela. Mantenha uma cópia de segurança protegida. A equipe deve conseguir recuperar a carteira a partir dessa cópia, mesmo que o computador seja perdido.
+
+Depois de inicializar a carteira, solicite tADA na rede Preprod para o endereço exibido, para cobrir taxas e valores mínimos exigidos nas transações. Utilize apenas a rede de testes.
+
+### 6. Iniciar a aplicação
 
 Modo de desenvolvimento, com reinicialização automática:
 
@@ -211,17 +229,7 @@ Antes de publicar uma imagem, verifique se você tem direito de utilizá-la. Ima
 - **Não versionar dados locais.** Os arquivos dentro de `data/` e `wallets/` são ignorados pelo `.gitignore`.
 - **Carteiras sob custódia da aplicação.** No modelo atual, o backend administra as carteiras de teste e pode assinar operações em nome delas. Isso simplifica a demonstração, mas exige proteção adequada das chaves.
 - **Persistência em JSON.** Os dados administrativos são mantidos em arquivos locais, sem os recursos de concorrência, integridade e recuperação de um banco de dados.
-- **Sem contrato Plutus nesta versão.** As regras de empréstimo e devolução são aplicadas pelo backend. A blockchain registra as transferências dos ativos, mas não aplica por si só as regras administrativas da biblioteca.
 - **O NFT representa o registro digital.** A transferência do NFT não substitui a conferência física do livro pela biblioteca.
 
-## Próximas melhorias
-
-- Ampliar os testes automatizados e os testes de falha.
-- Melhorar a consulta e a apresentação do histórico de transações.
-- Aprimorar a interface do acervo e dos empréstimos.
-- Documentar os endpoints da API e o processo de recuperação de carteiras.
-- Avaliar uma persistência com banco de dados e uma gestão mais robusta de segredos para futuras versões.
-
----
 
 Projeto acadêmico desenvolvido para fins de estudo e demonstração da integração entre aplicações JavaScript e a blockchain Cardano.
