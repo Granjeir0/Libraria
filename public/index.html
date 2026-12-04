@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Libraria - Sistema de Biblioteca</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Libraria</h1>
+        <p>Sistema de gerenciamento de biblioteca</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#livros">Acervo</a>
+        <a href="#estudantes">Estudantes</a>
+        <a href="#emprestimos">Empréstimos</a>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Painel principal</h2>
+            <p>Bem-vindo ao sistema Libraria.</p>
+
+            <div id="api-status">
+                Verificando conexão com o servidor...
+            </div>
+        </section>
+
+        <section id="livros">
+            <h2>Acervo</h2>
+            <p>Gerenciamento dos livros e seus respectivos NFTs.</p>
+
+                <div class="book-form-container">
+                    <h3>Cadastrar novo exemplar</h3>
+
+                    <form id="book-form">
+
+                        <div class="form-group">
+                            <label for="book-inventory-code">
+                                Código patrimonial:
+                            </label>
+
+                            <input
+                                type="text"
+                                id="book-inventory-code"
+                                placeholder="Ex.: LBR-TESTE-0003"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-title">Título:</label>
+
+                            <input
+                                type="text"
+                                id="book-title"
+                                placeholder="Título do livro"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-author">Autor:</label>
+
+                            <input
+                                type="text"
+                                id="book-author"
+                                placeholder="Nome do autor"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-isbn">ISBN:</label>
+
+                            <input
+                                type="text"
+                                id="book-isbn"
+                                placeholder="ISBN (opcional)"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-publisher">Editora:</label>
+
+                            <input
+                                type="text"
+                                id="book-publisher"
+                                placeholder="Editora (opcional)"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-year">Ano de publicação:</label>
+
+                            <input
+                                type="number"
+                                id="book-year"
+                                placeholder="Ex.: 2024"
+                                min="1"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-image-uri">Endereço da imagem:</label>
+
+                            <input
+                                type="text"
+                                id="book-image-uri"
+                                placeholder="https://exemplo.com/capa.png"
+                            >
+                        </div>
+
+                        <button type="submit">
+                            Cadastrar exemplar
+                        </button>
+
+                        <p id="book-form-message"></p>
+
+                    </form>
+                </div>
+
+            <div class="books-summary">
+                <span id="books-count">Carregando exemplares...</span>
+            </div>
+
+            <div class="table-container">
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Situação</th>
+                            <th>NFT</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="books-list">
+                        <tr>
+                            <td colspan="6">Carregando acervo...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="alunos">
+            <h2>Alunos</h2>
+            <p>Gerenciamento dos alunos e suas carteiras individuais.</p>
+
+                <div class="student-form-container">
+                    <h3>Cadastrar novo aluno</h3>
+
+                    <form id="student-form">
+
+                        <div class="form-group">
+                            <label for="student-registration">
+                                Matrícula:
+                            </label>
+
+                            <input
+                                type="text"
+                                id="student-registration"
+                                placeholder="Ex.: 2026003"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-name">Nome completo:</label>
+
+                            <input
+                                type="text"
+                                id="student-name"
+                                placeholder="Nome do aluno"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-classroom">Turma:</label>
+
+                            <input
+                                type="text"
+                                id="student-classroom"
+                                placeholder="Ex.: Turma A"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit">
+                            Cadastrar aluno
+                        </button>
+
+                        <p id="student-form-message"></p>
+
+                    </form>
+                </div>
+
+            <div class="students-summary">
+                <span id="students-count">Carregando alunos...</span>
+            </div>
+
+            <div class="table-container">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Nome</th>
+                            <th>Turma</th>
+                            <th>Situação</th>
+                            <th>Carteira</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="students-list">
+                        <tr>
+                            <td colspan="6">Carregando alunos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="emprestimos">
+            <h2>Empréstimos</h2>
+            <p>Controle dos empréstimos, devoluções e movimentações dos NFTs.</p>
+
+                <div class="loan-form-container">
+                    <h3>Novo empréstimo</h3>
+
+                    <form id="loan-form">
+
+                        <div class="form-group">
+                            <label for="loan-book">Exemplar:</label>
+
+                            <select id="loan-book" required>
+                                <option value="">Selecione um livro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loan-student">Aluno:</label>
+
+                            <select id="loan-student" required>
+                                <option value="">Selecione um aluno</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loan-duration">Prazo (dias):</label>
+
+                            <input
+                                type="number"
+                                id="loan-duration"
+                                min="1"
+                                max="30"
+                                value="7"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit">
+                            Solicitar empréstimo
+                        </button>
+
+                        <p id="loan-form-message"></p>
+
+                    </form>
+                </div>
+
+            <div class="loans-summary">
+                <span id="loans-count">Carregando empréstimos...</span>
+            </div>
+
+            <div class="table-container">
+                <table class="loans-table">
+                    <thead>
+                        <tr>
+                            <th>Livro</th>
+                            <th>Aluno</th>
+                            <th>Data do empréstimo</th>
+                            <th>Devolução prevista</th>
+                            <th>Devolvido em</th>
+                            <th>Situação</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="loans-list">
+                        <tr>
+                            <td colspan="7">Carregando empréstimos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Libraria - 2026 - projeto final PTR1 2026/2</p>
+    </footer>
+
+</body>
+
+</html>

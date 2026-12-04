@@ -1,0 +1,23 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Carteiras e segredos
+wallets/*
+!wallets/.gitkeep
+
+# Dados locais
+data/*
+!data/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
